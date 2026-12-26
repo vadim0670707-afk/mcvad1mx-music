@@ -1,4 +1,4 @@
-name: Сборка MCVAD1MX music (Android + iOS)
+name: Сборка MCVAD1MX music (Android APK)
 
 on:
   push:
@@ -17,17 +17,47 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Подготовка и иконки Android
+      - name: Скачивание библиотеки MP3 и подготовка Android
         run: |
+          curl -L "https://cloudflare.com" -o www/lame.min.js
           npm install
           npx cap add android || true
           mkdir -p assets
           cp icon.png assets/icon.png || true
           npx capacitor-assets generate --android || true
           npx cap sync android
-      - name: Разрешения микрофона и памяти Android
+      - name: Настройка микрофона и памяти в Android
         run: |
           sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />\n    <application|' android/app/src/main/AndroidManifest.xml
+          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java")
+          cat << 'EOF' > "$MAIN_ACT"
+          package com.mcvad1mx.music;
+          import android.Manifest;
+          import android.content.pm.PackageManager;
+          import android.os.Bundle;
+          import android.webkit.PermissionRequest;
+          import android.webkit.WebChromeClient;
+          import androidx.core.app.ActivityCompat;
+          import androidx.core.content.ContextCompat;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                      ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO, Manifest.permission.WRITE_EXTERNAL_STORAGE}, 101);
+                  }
+                  this.bridge.getWebView().setWebChromeClient(new WebChromeClient() {
+                      @Override
+                      public void onPermissionRequest(final PermissionRequest request) {
+                          runOnUiThread(() -> request.grant(request.getResources()));
+                      }
+                  });
+              }
+          }
+          EOF
+      - name: Сборка APK
+        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -35,36 +65,3 @@ jobs:
         with:
           name: MCVAD1MX-music-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
-  build-ios:
-    runs-on: macos-14
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Подготовка и иконки iOS
-        run: |
-          npm install
-          npx cap add ios || true
-          mkdir -p assets
-          cp icon.png assets/icon.png || true
-          npx capacitor-assets generate --ios || true
-          npx cap sync ios
-      - name: Разрешения и сборка IPA
-        run: |
-          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Запись вокала в MCVAD1MX music'" ios/App/App/Info.plist || true
-          cd ios/App
-          if [ -f "Podfile" ]; then
-            pod install
-            xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
-          else
-            xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
-          fi
-          mkdir -p Payload
-          cp -r build/Release-iphoneos/App.app Payload/
-          zip -r ../../MCVAD1MX-music-iOS.ipa Payload
-      - uses: actions/upload-artifact@v4
-        with:
-          name: MCVAD1MX-music-iOS-IPA
-          path: MCVAD1MX-music-iOS.ipa
