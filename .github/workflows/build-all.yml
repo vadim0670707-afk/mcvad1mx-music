@@ -1,4 +1,4 @@
-name: Сборка MCVAD1MX music (Android APK)
+name: Сборка MCVAD1MX music (Release APK + Google Play AAB)
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Скачивание библиотеки MP3 и подготовка Android
+      - name: Подготовка проекта и иконок
         run: |
           curl -L "https://cloudflare.com" -o www/lame.min.js
           npm install
@@ -26,7 +26,7 @@ jobs:
           cp icon.png assets/icon.png || true
           npx capacitor-assets generate --android || true
           npx cap sync android
-      - name: Настройка микрофона и памяти в Android
+      - name: Настройка разрешений Android и WebView
         run: |
           sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />\n    <application|' android/app/src/main/AndroidManifest.xml
           MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java")
@@ -56,12 +56,21 @@ jobs:
               }
           }
           EOF
-      - name: Сборка APK
+      - name: Генерация ключа и сборка Release APK + AAB
         run: |
+          keytool -genkey -v -keystore android/app/release.keystore -alias mcvad1mx -keyalg RSA -keysize 2048 -validity 10000 -storepass mcvad1mx2026 -keypass mcvad1mx2026 -dname "CN=MCVAD1MX, OU=Music, O=MCVAD1MX, L=Almaty, C=KZ"
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+          ./gradlew assembleRelease bundleRelease
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/apksigner sign --ks app/release.keystore --ks-pass pass:mcvad1mx2026 --out app/build/outputs/apk/release/MCVAD1MX-music-release.apk app/build/outputs/apk/release/app-release-unsigned.apk
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore app/release.keystore -storepass mcvad1mx2026 app/build/outputs/bundle/release/app-release.aab mcvad1mx
+      - name: Загрузка готового APK (для сайтов и установки)
+        uses: actions/upload-artifact@v4
         with:
-          name: MCVAD1MX-music-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: MCVAD1MX-music-Release-APK
+          path: android/app/build/outputs/apk/release/MCVAD1MX-music-release.apk
+      - name: Загрузка готового AAB (для Google Play)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MCVAD1MX-music-GooglePlay-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
