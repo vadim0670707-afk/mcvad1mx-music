@@ -124,3 +124,39 @@ jobs:
         with:
           name: MCVAD1MX-music-GooglePlay-AAB
           path: android/app/build/outputs/bundle/release/app-release.aab
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Подготовка проекта, библиотеки MP3 и иконок iOS
+        run: |
+          npm install lamejs
+          cp node_modules/lamejs/lame.min.js www/lame.min.js
+          npm install
+          npx cap add ios || true
+          mkdir -p assets
+          cp icon.png assets/icon.png || true
+          npx capacitor-assets generate --ios || true
+          npx cap sync ios
+      - name: Настройка микрофона и сборка IPA
+        run: |
+          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Запись вокала в MCVAD1MX music'" ios/App/App/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Выбор и сохранение обложек в MCVAD1MX music'" ios/App/App/Info.plist || true
+          cd ios/App
+          if [ -f "Podfile" ]; then
+            pod install
+            xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          else
+            xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          fi
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/App.app Payload/
+          zip -r ../../MCVAD1MX-music-iOS.ipa Payload
+      - name: Загрузка готового IPA для iPhone
+        uses: actions/upload-artifact@v4
+        with:
+          name: MCVAD1MX-music-iOS-IPA
+          path: MCVAD1MX-music-iOS.ipa
