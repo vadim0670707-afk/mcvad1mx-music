@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MCVAD1MX music</title>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root { --primary: #ff2a55; --accent: #00e5ff; --bg-overlay: rgba(12, 14, 20, 0.82); --card-bg: rgba(25, 28, 38, 0.88); --border: rgba(255, 255, 255, 0.12); }
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; padding: 0; font-family: sans-serif; color: #fff; background: #0a0b10 url('bg.jpg') no-repeat center center fixed; background-size: cover; min-height: 100vh; }
+    .app-overlay { background: var(--bg-overlay); min-height: 100vh; padding: 12px; padding-bottom: 80px; backdrop-filter: blur(4px); }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
+    header h1 { margin: 0; font-size: 18px; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; }
+    .transport { display: flex; gap: 8px; align-items: center; }
+    button { background: #232736; color: #fff; border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    button.active, button.primary { background: var(--primary); border-color: var(--primary); }
+    button.accent { background: var(--accent); color: #000; border-color: var(--accent); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
+    .tab-btn { flex: 1; white-space: nowrap; text-align: center; padding: 8px; font-size: 12px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .card-title { font-size: 13px; color: #aaa; margin-bottom: 8px; text-transform: uppercase; font-weight: bold; }
+    .track-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 12px; }
+    select, input[type="range"] { background: #181b26; color: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-size: 12px; }
+    .grid-steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+    .step { aspect-ratio: 1; background: #1e2230; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; }
+    .step.on { background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+    .step.melody.on { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .step.perc.on { background: #ffb800; box-shadow: 0 0 8px #ffb800; }
+    .step.playing { border: 2px solid #fff; }
+    .control-group { display: flex; flex-direction: column; gap: 8px; }
+    .slider-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .slider-row input { width: 60%; }
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill { flex: 1; text-align: center; padding: 8px; font-size: 12px; }
+  </style>
+</head>
+<body>
+<div class="app-overlay">
+  <header>
+    <h1>MCVAD1MX <span style="color:#fff;font-size:12px;">music</span></h1>
+    <div class="transport">
+      <input type="number" id="bpmInput" value="95" min="60" max="180" style="width:50px;background:#181b26;color:#fff;border:1px solid #444;border-radius:6px;padding:6px;">
+      <button id="playBtn" class="primary">▶ СТАРТ</button>
+      <button id="stopBtn">■</button>
+    </div>
+  </header>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('seqTab', this)">🧱 Кубики (Бит)</button>
+    <button class="tab-btn" onclick="openTab('fxTab', this)">🎛 Фон / Стерео / EQ</button>
+    <button class="tab-btn" onclick="openTab('micTab', this)">🎙 Микрофон</button>
+    <button class="tab-btn" onclick="openTab('projTab', this)">💾 Проекты / Итог</button>
+  </div>
+  <div id="seqTab" class="tab-content active">
+    <div class="card">
+      <div class="track-header"><span><b>1. БАС 808</b></span>
+        <select id="bassStyle">
+          <option value="eminem">808: Eminem (Панч)</option>
+          <option value="50cent">808: 50 Cent (Саб)</option>
+          <option value="prodigy">808: Prodigy (Агрессив)</option>
+        </select>
+      </div>
+      <div class="grid-steps" id="grid-bass"></div>
+    </div>
+    <div class="card">
+      <div class="track-header"><span><b>2. МЕЛОДИЯ</b></span>
+        <select id="melodyStyle">
+          <option value="synth">Синтезатор (Lead)</option>
+          <option value="guitar">Гитара (Pluck)</option>
+          <option value="piano">Пианино (Пол/Мягкое)</option>
+        </select>
+      </div>
+      <div class="grid-steps" id="grid-melody"></div>
+    </div>
+    <div class="card">
+      <div class="track-header"><span><b>3. ПЕРКУССИЯ</b></span>
+        <select id="percStyle">
+          <option value="hiphop">Хип-Хоп (Kick/Snare)</option>
+          <option value="trap">Трэп (Hi-Hat/808)</option>
+          <option value="break">Брейкбит (Продиджи)</option>
+        </select>
+      </div>
+      <div class="grid-steps" id="grid-perc"></div>
+    </div>
+  </div>
+  <div id="fxTab" class="tab-content">
+    <div class="card"><div class="card-title">Акустический Фон</div>
+      <div class="pill-group" id="envGroup">
+        <button class="pill active" onclick="setEnv('studio', this)">Студия</button>
+        <button class="pill" onclick="setEnv('bass', this)">Фон Бас</button>
+        <button class="pill" onclick="setEnv('hall', this)">Зал</button>
+        <button class="pill" onclick="setEnv('street', this)">Улица</button>
+      </div>
+    </div>
+    <div class="card"><div class="card-title">Стерео (Панорама L / R)</div>
+      <div class="control-group">
+        <div class="slider-row"><span>Бас 808</span><input type="range" id="panBass" min="-1" max="1" step="0.1" value="0"></div>
+        <div class="slider-row"><span>Мелодия</span><input type="range" id="panMelody" min="-1" max="1" step="0.1" value="-0.3"></div>
+        <div class="slider-row"><span>Перкуссия</span><input type="range" id="panPerc" min="-1" max="1" step="0.1" value="0.3"></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-title">Эквалайзер (EQ)</div>
+      <div class="control-group">
+        <div class="slider-row"><span>Низкие</span><input type="range" id="eqLow" min="-12" max="12" value="2"></div>
+        <div class="slider-row"><span>Средние</span><input type="range" id="eqMid" min="-12" max="12" value="0"></div>
+        <div class="slider-row"><span>Высокие</span><input type="range" id="eqHigh" min="-12" max="12" value="2"></div>
+      </div>
+    </div>
+  </div>
+  <div id="micTab" class="tab-content">
+    <div class="card"><div class="card-title">Запись голоса</div>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <button id="recOverBtn" class="primary" style="flex:1;">🎙 Поверх бита</button>
+        <button id="recSoloBtn" style="flex:1;">🎤 Отдельно</button>
+      </div>
+      <button id="stopRecBtn" style="width:100%; display:none; background:#ff9800; color:#000;">⏹ Остановить запись</button>
+      <div id="vocalStatus" style="font-size:12px; color:#00e5ff; margin-top:8px;">Голос не записан</div>
+    </div>
+    <div class="card"><div class="card-title">Нормализация и фильтры голоса</div>
+      <select id="vocalFilter" style="width:100%; padding:10px; margin-bottom:8px;">
+        <option value="norm_clean">1. Нормализация + Чистый студийный</option>
+        <option value="norm_wide">2. Нормализация + Стерео-объем</option>
+        <option value="norm_radio">3. Нормализация + Радио фильтр</option>
+      </select>
+      <button onclick="playVocalPreview()" style="width:100%;">▶ Прослушать голос</button>
+    </div>
+  </div>
+  <div id="projTab" class="tab-content">
+    <div class="card"><div class="card-title">Загрузить MP3 с телефона</div>
+      <input type="file" id="mp3Upload" accept="audio/mp3,audio/*" style="width:100%; font-size:12px;">
+      <div id="uploadedName" style="font-size:11px; color:#aaa; margin-top:4px;">Файл не выбран</div>
+    </div>
+    <div class="card"><div class="card-title">Хранение проектов</div>
+      <div style="display:flex; gap:8px; margin-bottom:8px;">
+        <input type="text" id="projName" placeholder="Название трека..." style="flex:1; background:#181b26; color:#fff; border:1px solid #444; border-radius:6px; padding:8px;">
+        <button onclick="saveProject()" class="accent">Сохранить</button>
+      </div>
+      <div id="projectList" style="font-size:12px;"></div>
+    </div>
+    <div class="card" style="border-color: var(--primary);">
+      <div class="card-title" style="color:var(--primary);">ИТОГ: СВЕДЕНИЕ И НОРМАЛИЗАЦИЯ</div>
+      <button onclick="renderFinalMix()" class="primary" style="width:100%; padding:12px; font-size:14px;">🔥 СВЕСТИ И СКАЧАТЬ (WAV + MP3)</button>
+      <div id="exportLinks" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+</div>
+<script>
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let ctx = new AudioCtx(), isPlaying = false, currentStep = 0, timerID = null, currentEnv = 'studio';
+  const stepsData = { bass:, melody:, perc: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1] };
+  const melodyNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66];
+  function buildGrids() {
+    ['bass', 'melody', 'perc'].forEach(type => {
+      const c = document.getElementById(`grid-${type}`); c.innerHTML = '';
+      for (let i = 0; i < 16; i++) {
+        const d = document.createElement('div');
+        d.className = `step ${type} ${stepsData[type][i] ? 'on' : ''}`; d.dataset.step = i;
+        d.onclick = () => { stepsData[type][i] = stepsData[type][i] ? 0 : 1; d.classList.toggle('on'); };
+        c.appendChild(d);
+      }
+    });
+  }
+  buildGrids();
+  function openTab(id, btn) { document.querySelectorAll('.tab-content').forEach(e => e.classList.remove('active')); document.querySelectorAll('.tab-btn').forEach(e => e.classList.remove('active')); document.getElementById(id).classList.add('active'); btn.classList.add('active'); }
+  function setEnv(env, btn) { currentEnv = env; document.querySelectorAll('#envGroup .pill').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  function triggerSound(tCtx, dest, type, step, time) {
+    const pan = tCtx.createStereoPanner();
+    pan.pan.value = parseFloat(document.getElementById(type === 'bass' ? 'panBass' : (type === 'melody' ? 'panMelody' : 'panPerc')).value);
+    pan.connect(dest);
+    const osc = tCtx.createOscillator(), gain = tCtx.createGain();
+    if (type === 'bass') {
+      const st = document.getElementById('bassStyle').value;
+      osc.type = st === 'prodigy' ? 'sawtooth' : 'sine';
+      osc.frequency.setValueAtTime(st === 'eminem' ? 110 : (st === '50cent' ? 85 : 130), time);
+      osc.frequency.exponentialRampToValueAtTime(st === '50cent' ? 38 : 45, time + 0.12);
+      gain.gain.setValueAtTime(0.8, time); gain.gain.exponentialRampToValueAtTime(0.001, time + (st === '50cent' ? 0.6 : 0.35));
+      osc.connect(gain); gain.connect(pan); osc.start(time); osc.stop(time + 0.6);
+    } else if (type === 'melody') {
+      const st = document.getElementById('melodyStyle').value;
+      osc.type = st === 'synth' ? 'square' : (st === 'guitar' ? 'triangle' : 'sine');
+      osc.frequency.setValueAtTime(melodyNotes[step % 8], time);
+      gain.gain.setValueAtTime(0.25, time); gain.gain.exponentialRampToValueAtTime(0.001, time + 0.3);
+      osc.connect(gain); gain.connect(pan); osc.start(time); osc.stop(time + 0.3);
+    } else {
+      const isSnare = (step % 4 === 2);
+      osc.type = isSnare ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(isSnare ? 220 : 150, time); osc.frequency.exponentialRampToValueAtTime(40, time + 0.1);
+      gain.gain.setValueAtTime(0.5, time); gain.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
+      osc.connect(gain); gain.connect(pan); osc.start(time); osc.stop(time + 0.12);
+    }
+  }
+  function createMasterChain(tCtx) {
+    const low = tCtx.createBiquadFilter(); low.type = 'lowshelf'; low.frequency.value = 250; low.gain.value = parseFloat(document.getElementById('eqLow').value) + (currentEnv === 'bass' ? 6 : 0);
+    const mid = tCtx.createBiquadFilter(); mid.type = 'peaking'; mid.frequency.value = 1000; mid.gain.value = parseFloat(document.getElementById('eqMid').value);
+    const high = tCtx.createBiquadFilter(); high.type = 'highshelf'; high.frequency.value = 4000; high.gain.value = parseFloat(document.getElementById('eqHigh').value) + (currentEnv === 'street' ? -4 : 0);
+    low.connect(mid); mid.connect(high); return { input: low, output: high };
+  }
+  function stepLoop() {
+    if (!isPlaying) return; if (ctx.state === 'suspended') ctx.resume();
+    document.querySelectorAll('.step').forEach(e => e.classList.remove('playing'));
+    document.querySelectorAll(`.step[data-step="${currentStep}"]`).forEach(e => e.classList.add('playing'));
+    const chain = createMasterChain(ctx); chain.output.connect(ctx.destination); const now = ctx.currentTime;
+    ['bass', 'melody', 'perc'].forEach(t => { if (stepsData[t][currentStep]) triggerSound(ctx, chain.input, t, currentStep, now); });
+    currentStep = (currentStep + 1) % 16;
+    timerID = setTimeout(stepLoop, (60 / (parseInt(document.getElementById('bpmInput').value) || 95) / 4) * 1000);
+  }
+  document.getElementById('playBtn').onclick = () => { if (!isPlaying) { isPlaying = true; stepLoop(); } };
+  document.getElementById('stopBtn').onclick = () => { isPlaying = false; clearTimeout(timerID); currentStep = 0; };
+  let mediaRecorder = null, audioChunks = [], recordedVocalBuffer = null, uploadedAudioBuffer = null;
+  async function startRecording(withBeat) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream); audioChunks = [];
+      mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+      mediaRecorder.onstop = async () => {
+        recordedVocalBuffer = await ctx.decodeAudioData(await new Blob(audioChunks, { type: 'audio/webm' }).arrayBuffer());
+        document.getElementById('vocalStatus').innerText = `✅ Голос записан (${recordedVocalBuffer.duration.toFixed(1)} сек)`;
+        document.getElementById('stopRecBtn').style.display = 'none';
+      };
+      mediaRecorder.start(); document.getElementById('stopRecBtn').style.display = 'block'; document.getElementById('vocalStatus').innerText = '🔴 Идет запись...';
+      if (withBeat && !isPlaying) { isPlaying = true; stepLoop(); }
+    } catch (e) { alert('Нет доступа к микрофону!'); }
+  }
+  document.getElementById('recOverBtn').onclick = () => startRecording(true);
+  document.getElementById('recSoloBtn').onclick = () => startRecording(false);
+  document.getElementById('stopRecBtn').onclick = () => { if (mediaRecorder) mediaRecorder.stop(); isPlaying = false; clearTimeout(timerID); };
+  function playVocalPreview() {
+    if (!recordedVocalBuffer) return alert('Сначала запишите голос!');
+    const src = ctx.createBufferSource(); src.buffer = recordedVocalBuffer;
+    const f = ctx.createBiquadFilter(); f.type = document.getElementById('vocalFilter').value === 'norm_radio' ? 'bandpass' : 'highpass'; f.frequency.value = document.getElementById('vocalFilter').value === 'norm_radio' ? 1200 : 80;
+    src.connect(f); f.connect(ctx.destination); src.start();
+  }
+  document.getElementById('mp3Upload').onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    document.getElementById('uploadedName').innerText = `Загружен: ${file.name}`;
+    uploadedAudioBuffer = await ctx.decodeAudioData(await file.arrayBuffer());
+  };
+  function saveProject() {
+    const name = document.getElementById('projName').value.trim() || `Трек ${Date.now()}`;
+    const p = JSON.parse(localStorage.getItem('mcvad1mx_projects') || '{}');
+    p[name] = { stepsData, bpm: document.getElementById('bpmInput').value, bassStyle: document.getElementById('bassStyle').value, melodyStyle: document.getElementById('melodyStyle').value };
+    localStorage.setItem('mcvad1mx_projects', JSON.stringify(p)); renderProjects();
+  }
+  function loadProject(name) {
+    const p = JSON.parse(localStorage.getItem('mcvad1mx_projects') || '{}')[name]; if (!p) return;
+    Object.assign(stepsData, p.stepsData); document.getElementById('bpmInput').value = p.bpm; buildGrids(); alert(`Проект "${name}" загружен!`);
+  }
+  function renderProjects() {
+    const p = JSON.parse(localStorage.getItem('mcvad1mx_projects') || '{}');
+    document.getElementById('projectList').innerHTML = Object.keys(p).map(n => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #333;"><span>🎵 ${n}</span><button onclick="loadProject('${n}')" style="padding:4px 8px;font-size:11px;">Открыть</button></div>`).join('');
+  }
+  renderProjects();
+  async function renderFinalMix() {
+    const bpm = parseInt(document.getElementById('bpmInput').value) || 95, stepSec = 60 / bpm / 4;
+    const dur = Math.max(stepSec * 32, recordedVocalBuffer ? recordedVocalBuffer.duration : 0, uploadedAudioBuffer ? uploadedAudioBuffer.duration : 0);
+    const offCtx = new OfflineAudioContext(2, 44100 * dur, 44100), chain = createMasterChain(offCtx); chain.output.connect(offCtx.destination);
+    for (let s = 0; s < Math.floor(dur / stepSec); s++) {
+      ['bass', 'melody', 'perc'].forEach(t => { if (stepsData[t][s % 16]) triggerSound(offCtx, chain.input, t, s % 16, s * stepSec); });
+    }
+    if (uploadedAudioBuffer) { const u = offCtx.createBufferSource(); u.buffer = uploadedAudioBuffer; u.connect(chain.input); u.start(0); }
+    if (recordedVocalBuffer) { const v = offCtx.createBufferSource(); v.buffer = recordedVocalBuffer; v.connect(chain.input); v.start(0); }
+    const buf = await offCtx.startRendering();
+    let maxP = 0;
+    for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) if (Math.abs(d[i]) > maxP) maxP = Math.abs(d[i]); }
+    const norm = maxP > 0 ? 0.98 / maxP : 1;
+    for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] *= norm; }
+    const wavUrl = URL.createObjectURL(bufferToWav(buf)), mp3Url = URL.createObjectURL(bufferToMp3(buf));
+    document.getElementById('exportLinks').innerHTML = `<a href="${wavUrl}" download="MCVAD1MX.wav" style="background:#00e5ff;color:#000;padding:10px;border-radius:8px;text-align:center;font-weight:bold;text-decoration:none;">⬇ Скачать WAV</a><a href="${mp3Url}" download="MCVAD1MX.mp3" style="background:#ff2a55;color:#fff;padding:10px;border-radius:8px;text-align:center;font-weight:bold;text-decoration:none;">⬇ Скачать MP3</a>`;
+  }
+  function bufferToWav(abuf) {
+    const len = abuf.length * 4 + 44, b = new ArrayBuffer(len), v = new DataView(b), L = abuf.getChannelData(0), R = abuf.getChannelData(1);
+    let p = 0; const u16 = d => { v.setUint16(p, d, true); p += 2; }, u32 = d => { v.setUint32(p, d, true); p += 4; };
+    u32(0x46464952); u32(len - 8); u32(0x45564157); u32(0x20746d66); u32(16); u16(1); u16(2); u32(44100); u32(176400); u16(4); u16(16); u32(0x61746164); u32(len - 44);
+    for (let i = 0; i < L.length; i++) {
+      let sL = Math.max(-1, Math.min(1, L[i])), sR = Math.max(-1, Math.min(1, R[i]));
+      v.setInt16(p, sL < 0 ? sL * 32768 : sL * 32767, true); p += 2; v.setInt16(p, sR < 0 ? sR * 32768 : sR * 32767, true); p += 2;
+    }
+    return new Blob([b], { type: "audio/wav" });
+  }
+  function bufferToMp3(abuf) {
+    const enc = new lamejs.Mp3Encoder(2, 44100, 192), L = abuf.getChannelData(0), R = abuf.getChannelData(1), out = [];
+    const lI = new Int16Array(L.length), rI = new Int16Array(R.length);
+    for (let i = 0; i < L.length; i++) { lI[i] = Math.max(-1, Math.min(1, L[i])) * 32767; rI[i] = Math.max(-1, Math.min(1, R[i])) * 32767; }
+    for (let i = 0; i < lI.length; i += 1152) { const m = enc.encodeBuffer(lI.subarray(i, i + 1152), rI.subarray(i, i + 1152)); if (m.length > 0) out.push(m); }
+    const f = enc.flush(); if (f.length > 0) out.push(f); return new Blob(out, { type: 'audio/mp3' });
+  }
+</script>
+</body>
+</html>
