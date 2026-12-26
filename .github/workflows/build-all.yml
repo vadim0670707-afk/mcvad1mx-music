@@ -25,9 +25,9 @@ jobs:
           cp icon.png assets/icon.png || true
           npx capacitor-assets generate --android || true
           npx cap sync android
-      - name: Микрофон и сборка APK
+      - name: Разрешения микрофона и памяти Android
         run: |
-          sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application|' android/app/src/main/AndroidManifest.xml
+          sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />\n    <application|' android/app/src/main/AndroidManifest.xml
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -37,7 +37,7 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
   build-ios:
-    runs-on: macos-latest
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -51,7 +51,7 @@ jobs:
           cp icon.png assets/icon.png || true
           npx capacitor-assets generate --ios || true
           npx cap sync ios
-      - name: Микрофон и сборка IPA
+      - name: Разрешения и сборка IPA
         run: |
           /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Запись вокала в MCVAD1MX music'" ios/App/App/Info.plist || true
           cd ios/App
