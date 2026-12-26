@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>MCVAD1MX music</title>
-  <script>document.write('<scr'+'ipt src="https://cdnjs.'+'https://cloudflare.com"></scr'+'ipt>');</script>
+  <script src="lame.min.js"></script>
   <style>
     :root { --orange: #ff7b00; --yellow: #ffd000; --cyan: #00e5ff; --pink: #ff2a55; --purple: #a855f7; --bg-overlay: rgba(10, 12, 18, 0.86); --card: rgba(22, 25, 36, 0.93); }
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -18,8 +18,8 @@
     .btn-dl { background: var(--pink); border-color: var(--pink); }
     .btn-cab { background: var(--cyan); color: #000; border-color: var(--cyan); }
     .strip { background: var(--card); border-radius: 10px; padding: 8px; border: 2px solid rgba(255,255,255,0.12); }
-    .strip-beat { border-color: var(--orange); box-shadow: 0 0 8px rgba(255, 123, 0, 0.2); }
-    .strip-vocal { border-color: var(--yellow); box-shadow: 0 0 8px rgba(255, 208, 0, 0.2); }
+    .strip-beat { border-color: var(--orange); box-shadow: 0 0 8px rgba(255, 123, 0, 0.25); }
+    .strip-vocal { border-color: var(--yellow); box-shadow: 0 0 8px rgba(255, 208, 0, 0.25); }
     .strip-master { border-color: var(--cyan); }
     .strip-rec { border-color: var(--pink); }
     .strip-timeline { border-color: var(--purple); }
@@ -34,11 +34,9 @@
     .file-label { background: #2d3348; padding: 5px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; display: inline-block; border: 1px solid rgba(255,255,255,0.2); }
     input[type="file"] { display: none; }
     .status-txt { font-size: 10px; color: #aaa; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    /* Полоски дорожек внизу */
     .mini-track { background: #131622; border-radius: 6px; padding: 5px 7px; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; border-left: 3px solid #555; font-size: 11px; }
-    .mini-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; flex: 1; margin: 0 8px; overflow: hidden; position: relative; }
+    .mini-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; flex: 1; margin: 0 8px; overflow: hidden; }
     .mini-fill { height: 100%; background: var(--cyan); width: 0%; transition: width 0.2s; }
-    /* Модальные окна */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; justify-content: center; align-items: center; padding: 10px; }
     .modal.open { display: flex; }
     .modal-box { background: #191d2b; border: 1px solid var(--cyan); border-radius: 14px; padding: 12px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; }
@@ -62,7 +60,6 @@
     </div>
   </header>
 
-  <!-- ПОЛОСКА 1: БИТ -->
   <div class="strip strip-beat">
     <div class="strip-head">
       <span class="badge-beat">1. БИТ</span>
@@ -87,7 +84,6 @@
     </div>
   </div>
 
-  <!-- ПОЛОСКА 2: ВОКАЛ -->
   <div class="strip strip-vocal">
     <div class="strip-head">
       <span class="badge-vocal">2. ВОКАЛ</span>
@@ -112,7 +108,6 @@
     </div>
   </div>
 
-  <!-- ПОЛОСКА 3: ОБЩИЙ ЗВУК И ЭФФЕКТЫ -->
   <div class="strip strip-master">
     <div class="strip-head"><span class="badge-title">3. Общий звук и Студийные эффекты</span></div>
     <div class="row">
@@ -121,7 +116,6 @@
     </div>
   </div>
 
-  <!-- ПОЛОСКА 4: BPM И ЗАПИСЬ МИКСА -->
   <div class="strip strip-rec">
     <div class="strip-head">
       <span class="badge-title">4. Мастер и Эфир</span>
@@ -137,7 +131,6 @@
     </div>
   </div>
 
-  <!-- НИЖНИЙ БЛОК: ВИЗУАЛЬНЫЕ ДОРОЖКИ (3 ФАЙЛА) И КНОПКА РЕДАКТОРА -->
   <div class="strip strip-timeline">
     <div class="strip-head">
       <span class="badge-title" style="color:#d8b4fe;">🎞 Дорожки проекта (3)</span>
@@ -162,7 +155,6 @@
 
   <footer>Для предложений и улучшения: Telegram @mcvad1mx</footer>
 </div>
-<!-- ОКНО: ЭФФЕКТЫ (5 СТЕРЕО, 5 РЕВЕРБЕРАЦИЙ + БЕГУНОК) -->
 <div id="fxModal" class="modal">
   <div class="modal-box">
     <div class="modal-head"><b>✨ Эффекты (Стерео и Реверберация)</b><button onclick="closeModal('fxModal')">✕</button></div>
@@ -200,7 +192,6 @@
   </div>
 </div>
 
-<!-- ОКНО: ОБЩИЙ ЗВУК, EQ И ЖАНРЫ (РЭП / R&B / РОК) -->
 <div id="mixEqModal" class="modal">
   <div class="modal-box">
     <div class="modal-head"><b>🎚 Жанры и Общий Эквалайзер</b><button onclick="closeModal('mixEqModal')">✕</button></div>
@@ -220,28 +211,21 @@
   </div>
 </div>
 
-<!-- ОКНО: ПОЛНОЭКРАННЫЙ РЕДАКТОР И ОБРЕЗКА 3 ДОРОЖЕК -->
 <div id="editorModal" class="modal">
   <div class="modal-box modal-full">
     <div>
       <div class="modal-head"><b>✂ Студийный Редактор (3 дорожки)</b><button onclick="closeModal('editorModal')">✕ Закрыть</button></div>
-      
-      <!-- Дорожка 1: Бит -->
       <div class="ed-card" style="border-left:4px solid #ff7b00;">
         <div class="strip-head"><b>1. БИТ</b><span id="ed-info-beat" style="font-size:10px;color:#aaa;">Нет файла</span><label class="file-label" style="padding:2px 6px;">Заменить<input type="file" onchange="loadAudioInput(this,'beat','beatName')"></label></div>
         <div class="slider-line"><span>Обрезать начало (с):</span><input type="range" id="trimStart-beat" min="0" max="10" step="0.1" value="0" oninput="updateTrimUI('beat')"><b id="valStart-beat">0.0</b></div>
         <div class="slider-line"><span>Укоротить конец (с):</span><input type="range" id="trimEnd-beat" min="1" max="300" step="0.5" value="300" oninput="updateTrimUI('beat')"><b id="valEnd-beat">Макс</b></div>
       </div>
-
-      <!-- Дорожка 2: Вокал -->
       <div class="ed-card" style="border-left:4px solid #ffd000;">
         <div class="strip-head"><b>2. ВОКАЛ</b><span id="ed-info-vocal" style="font-size:10px;color:#aaa;">Нет записи</span><label class="file-label" style="padding:2px 6px;">Заменить<input type="file" onchange="loadAudioInput(this,'vocal','vocalName')"></label></div>
         <div class="slider-line"><span>Обрезать начало (с):</span><input type="range" id="trimStart-vocal" min="0" max="10" step="0.1" value="0" oninput="updateTrimUI('vocal')"><b id="valStart-vocal">0.0</b></div>
         <div class="slider-line"><span>Укоротить конец (с):</span><input type="range" id="trimEnd-vocal" min="1" max="300" step="0.5" value="300" oninput="updateTrimUI('vocal')"><b id="valEnd-vocal">Макс</b></div>
         <div class="slider-line"><span>Сдвиг вокала (с):</span><input type="range" id="offset-vocal" min="0" max="30" step="0.1" value="0" oninput="updateTrimUI('vocal')"><b id="valOff-vocal">0.0</b></div>
       </div>
-
-      <!-- Дорожка 3: Бэки -->
       <div class="ed-card" style="border-left:4px solid #a855f7;">
         <div class="strip-head"><b>3. БЭКИ / ФОН</b><span id="ed-info-back" style="font-size:10px;color:#aaa;">Нет файла</span><label class="file-label" style="padding:2px 6px;">Добавить<input type="file" onchange="loadAudioInput(this,'back','backName')"></label></div>
         <div class="slider-line"><span>Обрезать начало (с):</span><input type="range" id="trimStart-back" min="0" max="10" step="0.1" value="0" oninput="updateTrimUI('back')"><b id="valStart-back">0.0</b></div>
@@ -255,7 +239,6 @@
     </div>
   </div>
 </div>
-<!-- ОКНО: ЧАСТОТЫ БИТА -->
 <div id="beatEqModal" class="modal">
   <div class="modal-box">
     <div class="modal-head"><b>🎛 Частоты Бита</b><button onclick="closeModal('beatEqModal')">✕</button></div>
@@ -266,7 +249,6 @@
   </div>
 </div>
 
-<!-- ОКНО: СКАЧИВАНИЕ ДЛЯ ПЛОЩАДОК (APPLE MUSIC / SPOTIFY / MP3) -->
 <div id="dlModal" class="modal">
   <div class="modal-box">
     <div class="modal-head"><b>⬇ Мастеринг и Сохранение в телефон</b><button onclick="closeModal('dlModal')">✕</button></div>
@@ -285,7 +267,6 @@
   </div>
 </div>
 
-<!-- ОКНО: КАБИНЕТ -->
 <div id="cabModal" class="modal">
   <div class="modal-box">
     <div class="modal-head"><b>👤 Кабинет MCVAD1MX</b><button onclick="closeModal('cabModal')">✕</button></div>
@@ -330,9 +311,12 @@
 
   function buildReverbImpulse() {
     const type = document.getElementById('reverbType').value;
-    const durMap = { room: 0.6, booth: 0.3, hall: 2.2, arena: 3.5, plate: 1.4 };
-    const decayMap = { room: 3.0, booth: 4.5, hall: 2.0, arena: 1.5, plate: 2.5 };
-    const sec = durMap[type] || 1.2, dec = decayMap[type] || 2.5;
+    let sec = 1.2, dec = 2.5;
+    if (type === 'room')  { sec = 0.6; dec = 3.0; }
+    if (type === 'booth') { sec = 0.3; dec = 4.5; }
+    if (type === 'hall')  { sec = 2.2; dec = 2.0; }
+    if (type === 'arena') { sec = 3.5; dec = 1.5; }
+    if (type === 'plate') { sec = 1.4; dec = 2.5; }
     const len = Math.floor(ctx.sampleRate * sec), imp = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) {
       const d = imp.getChannelData(c);
@@ -373,15 +357,15 @@
   function refreshTimelineBars() {
     ['beat', 'vocal', 'back'].forEach(k => {
       const b = tracks[k].buf;
-      const bar = document.getElementById(`bar-${k}`);
-      const durEl = document.getElementById(`dur-${k}`);
-      const infoEl = document.getElementById(`ed-info-${k}`);
+      const bar = document.getElementById('bar-' + k);
+      const durEl = document.getElementById('dur-' + k);
+      const infoEl = document.getElementById('ed-info-' + k);
       if (b) {
         const activeDur = Math.max(0.1, tracks[k].trimEnd - tracks[k].trimStart);
         if (bar) bar.style.width = '100%';
-        if (durEl) durEl.innerText = `${activeDur.toFixed(1)}с`;
-        if (infoEl) infoEl.innerText = `Всего: ${b.duration.toFixed(1)}с | Активно: ${activeDur.toFixed(1)}с`;
-        const sIn = document.getElementById(`trimStart-${k}`), eIn = document.getElementById(`trimEnd-${k}`);
+        if (durEl) durEl.innerText = activeDur.toFixed(1) + 'с';
+        if (infoEl) infoEl.innerText = 'Всего: ' + b.duration.toFixed(1) + 'с | Активно: ' + activeDur.toFixed(1) + 'с';
+        const sIn = document.getElementById('trimStart-' + k), eIn = document.getElementById('trimEnd-' + k);
         if (sIn && eIn) { sIn.max = Math.max(0, b.duration - 0.5); eIn.max = b.duration; eIn.value = tracks[k].trimEnd; }
       }
     });
@@ -389,12 +373,12 @@
 
   function updateTrimUI(k) {
     if (!tracks[k].buf) return;
-    tracks[k].trimStart = parseFloat(document.getElementById(`trimStart-${k}`).value) || 0;
-    tracks[k].trimEnd = parseFloat(document.getElementById(`trimEnd-${k}`).value) || tracks[k].buf.duration;
-    if (document.getElementById(`offset-${k}`)) tracks[k].offset = parseFloat(document.getElementById(`offset-${k}`).value) || 0;
-    document.getElementById(`valStart-${k}`).innerText = tracks[k].trimStart.toFixed(1);
-    document.getElementById(`valEnd-${k}`).innerText = tracks[k].trimEnd.toFixed(1);
-    if (document.getElementById(`valOff-${k}`)) document.getElementById(`valOff-${k}`).innerText = tracks[k].offset.toFixed(1);
+    tracks[k].trimStart = parseFloat(document.getElementById('trimStart-' + k).value) || 0;
+    tracks[k].trimEnd = parseFloat(document.getElementById('trimEnd-' + k).value) || tracks[k].buf.duration;
+    if (document.getElementById('offset-' + k)) tracks[k].offset = parseFloat(document.getElementById('offset-' + k).value) || 0;
+    document.getElementById('valStart-' + k).innerText = tracks[k].trimStart.toFixed(1);
+    document.getElementById('valEnd-' + k).innerText = tracks[k].trimEnd.toFixed(1);
+    if (document.getElementById('valOff-' + k)) document.getElementById('valOff-' + k).innerText = tracks[k].offset.toFixed(1);
     refreshTimelineBars();
   }
 
@@ -456,12 +440,14 @@
   function toggleMasterOpt(k, btn) { masterOpts[k] = !masterOpts[k]; btn.classList.toggle('on', masterOpts[k]); applyMasterFx(); }
 
   function setGenrePreset(g) {
-    const presets = { rap:, rnb:, rock:, flat: [0, 0] };
-    document.getElementById('mEqLow').value = presets[g][0];
-    document.getElementById('mEqHigh').value = presets[g][1];
+    let low = 0, high = 0;
+    if (g === 'rap')  { low = 6; high = 4; }
+    if (g === 'rnb')  { low = 4; high = 5; }
+    if (g === 'rock') { low = 3; high = 6; }
+    document.getElementById('mEqLow').value = low;
+    document.getElementById('mEqHigh').value = high;
     updateEq();
   }
-  // ИСПРАВЛЕННАЯ ЗАПИСЬ МИКРОФОНА ДЛЯ ANDROID / IOS
   let micRec = null, micChunks = new Array();
   async function toggleMicRec() {
     const btn = document.getElementById('micRecBtn');
@@ -474,9 +460,8 @@
     }
     try {
       if (ctx.state === 'suspended') await ctx.resume();
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-      const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
-      micRec = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micRec = new MediaRecorder(stream);
       micChunks = new Array();
       micRec.ondataavailable = e => { if (e.data && e.data.size > 0) micChunks.push(e.data); };
       micRec.onstop = async () => {
@@ -485,7 +470,7 @@
         tracks.vocal.buf = await ctx.decodeAudioData(await blob.arrayBuffer());
         tracks.vocal.trimStart = 0;
         tracks.vocal.trimEnd = tracks.vocal.buf.duration;
-        document.getElementById('vocalName').innerText = `Вокал (${tracks.vocal.buf.duration.toFixed(1)}с)`;
+        document.getElementById('vocalName').innerText = 'Вокал (' + tracks.vocal.buf.duration.toFixed(1) + 'с)';
         refreshTimelineBars();
       };
       micRec.start(200);
@@ -493,7 +478,7 @@
       btn.style.background = '#ff9800';
       if (tracks.beat.buf) toggleTrack('beat');
     } catch (err) {
-      alert('Ошибка микрофона: ' + err.message + '. Проверьте разрешение для приложения в настройках телефона!');
+      alert('Ошибка микрофона: ' + err.message);
     }
   }
 
@@ -518,7 +503,6 @@
     document.getElementById('normStatus').innerText = '✅ Сведено под стандарт Apple Music / Spotify (-0.1 dB)';
   }
 
-  // НАТИВНОЕ СОХРАНЕНИЕ ФАЙЛА В ТЕЛЕФОН (CAPACITOR + WEB)
   async function saveBlobToPhone(blob, filename) {
     try {
       if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
@@ -527,7 +511,7 @@
           const base64Data = reader.result.split(',')[1];
           const fs = window.Capacitor.Plugins.Filesystem;
           const res = await fs.writeFile({ path: filename, data: base64Data, directory: 'DOCUMENTS' });
-          document.getElementById('dlResult').innerHTML = `<span style="color:#00e5ff;">✅ Сохранено в папку Документы: <b>${filename}</b></span>`;
+          document.getElementById('dlResult').innerHTML = '<span style="color:#00e5ff;">✅ Сохранено в Документы: <b>' + filename + '</b></span>';
           if (window.Capacitor.Plugins.Share) {
             await window.Capacitor.Plugins.Share.share({ title: filename, url: res.uri });
           }
@@ -537,11 +521,10 @@
       }
     } catch (e) { console.log(e); }
 
-    // Резервный способ для браузера
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = filename;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    document.getElementById('dlResult').innerHTML = `<a href="${url}" download="${filename}" style="color:#00e5ff;font-weight:bold;">⬇ Нажмите для скачивания: ${filename}</a>`;
+    document.getElementById('dlResult').innerHTML = '<a href="' + url + '" download="' + filename + '" style="color:#00e5ff;font-weight:bold;">⬇ Нажмите для скачивания: ' + filename + '</a>';
   }
 
   async function exportAndDownload() {
@@ -569,9 +552,10 @@
     for (let c = 0; c < 2; c++) { const d = rendered.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] *= mult; }
 
     if (fmt === 'mp3') {
+      if (typeof lamejs === 'undefined') return alert('Ошибка кодировщика MP3, выберите WAV!');
       await saveBlobToPhone(makeMp3(rendered, rate), 'MCVAD1MX_Release_320kbps.mp3');
     } else {
-      await saveBlobToPhone(makeWav(rendered, rate), `MCVAD1MX_Master_${rate}Hz.wav`);
+      await saveBlobToPhone(makeWav(rendered, rate), 'MCVAD1MX_Master_' + rate + 'Hz.wav');
     }
   }
 
@@ -597,7 +581,7 @@
   function saveUserData() { localStorage.setItem('mcvad1mx_user', JSON.stringify({ name: document.getElementById('userName').value, bio: document.getElementById('userBio').value })); alert('Сохранено!'); }
   function loadUserData() { const u = JSON.parse(localStorage.getItem('mcvad1mx_user') || '{}'); if (u.name) document.getElementById('userName').value = u.name; if (u.bio) document.getElementById('userBio').value = u.bio; }
   function saveCurrentProject() {
-    const title = document.getElementById('projTitle').value.trim() || `Проект ${new Date().toLocaleTimeString()}`;
+    const title = document.getElementById('projTitle').value.trim() || 'Проект ' + new Date().toLocaleTimeString();
     const list = JSON.parse(localStorage.getItem('mcvad1mx_folder') || '{}');
     list[title] = { bpm: document.getElementById('bpmVal').value, beatVol: document.getElementById('beatVol').value, vocalVol: document.getElementById('vocalVol').value, date: new Date().toLocaleDateString() };
     localStorage.setItem('mcvad1mx_folder', JSON.stringify(list)); renderFolder();
@@ -609,7 +593,7 @@
   }
   function renderFolder() {
     const list = JSON.parse(localStorage.getItem('mcvad1mx_folder') || '{}');
-    document.getElementById('savedProjectsList').innerHTML = Object.keys(list).map(k => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #333;font-size:11px;"><span>📁 ${k} (${list[k].date})</span><button onclick="openSavedProject('${k}')" style="padding:2px 6px;">Открыть</button></div>`).join('');
+    document.getElementById('savedProjectsList').innerHTML = Object.keys(list).map(k => '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #333;font-size:11px;"><span>📁 ' + k + ' (' + list[k].date + ')</span><button onclick="openSavedProject(\'' + k + '\')" style="padding:2px 6px;">Открыть</button></div>').join('');
   }
   loadUserData(); renderFolder();
 </script>
