@@ -6,41 +6,46 @@
   <title>MCVAD1MX music</title>
   <script src="lame.min.js"></script>
   <style>
-    :root { --bg: #000000; --card: rgba(18, 18, 20, 0.90); --border: rgba(255, 255, 255, 0.16); --text: #ffffff; --sub: #8e8e93; }
+    :root { --bg: #000000; --card: rgba(18, 18, 20, 0.92); --border: rgba(255, 255, 255, 0.16); --text: #ffffff; --sub: #8e8e93; }
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; padding: 0; color: var(--text); background: #000 url('bg.jpg') no-repeat center center fixed; background-size: cover; min-height: 100vh; }
-    .overlay { background: rgba(0, 0, 0, 0.80); min-height: 100vh; padding: 10px; display: flex; flex-direction: column; gap: 8px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .overlay { background: rgba(0, 0, 0, 0.82); min-height: 100vh; padding: 10px; display: flex; flex-direction: column; gap: 8px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
     header { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px 8px; border-bottom: 1px solid var(--border); }
     header h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.3px; color: #fff; }
     header h1 span { font-weight: 400; color: var(--sub); font-size: 13px; }
     .top-btns { display: flex; gap: 6px; }
-    button, .file-btn { background: rgba(38, 38, 42, 0.95); color: #fff; border: 1px solid var(--border); padding: 8px 11px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; white-space: nowrap; position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; }
+    button, .file-btn { background: rgba(38, 38, 42, 0.95); color: #fff; border: 1px solid var(--border); padding: 7px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; cursor: pointer; transition: 0.15s; white-space: nowrap; position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; }
     button:active, .file-btn:active { transform: scale(0.96); opacity: 0.85; }
     .file-btn input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 100px; }
     .btn-white { background: #ffffff; color: #000000; border-color: #ffffff; }
     .btn-active { background: #ffffff; color: #000000; border-color: #ffffff; box-shadow: 0 0 12px rgba(255,255,255,0.3); }
-    .btn-play-big { padding: 10px 14px; font-size: 13px; font-weight: 700; min-width: 105px; }
+    .btn-del { background: rgba(255,255,255,0.06); color: #aaa; border-color: rgba(255,255,255,0.12); padding: 7px 9px; }
+    .btn-play-big { padding: 10px 14px; font-size: 13px; font-weight: 700; min-width: 102px; }
     .strip { background: var(--card); border-radius: 14px; padding: 10px; border: 1px solid var(--border); }
-    .strip-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-    .badge { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border); }
+    .strip-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 5px; }
+    .badge { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border); }
     .status-txt { font-size: 11px; color: var(--sub); flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .row { display: flex; gap: 5px; align-items: center; margin-bottom: 6px; }
     .row:last-child { margin-bottom: 0; }
-    select, input[type="number"], input[type="text"], textarea { background: #1c1c1e; color: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 8px; font-size: 12px; outline: none; }
+    select, input[type="number"], input[type="text"], textarea { background: #1c1c1e; color: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 7px; font-size: 11px; outline: none; }
     input[type="range"] { flex: 1; accent-color: #ffffff; height: 4px; }
     .cover-box { display: flex; gap: 10px; align-items: center; }
-    .cover-preview { width: 108px; height: 108px; border-radius: 12px; border: 1px solid var(--border); background: #0d0d0f; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; position: relative; }
+    .cover-preview { width: 104px; height: 104px; border-radius: 12px; border: 1px solid var(--border); background: #0d0d0f; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; position: relative; }
     .cover-preview canvas { width: 100%; height: 100%; object-fit: cover; }
     .cover-controls { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; justify-content: center; align-items: center; padding: 12px; backdrop-filter: blur(10px); }
+    .social-row { display: flex; gap: 8px; margin-top: 2px; }
+    .btn-social { flex: 1; padding: 11px; font-size: 12px; font-weight: 700; border-radius: 12px; background: #1c1c1e; border: 1px solid rgba(255,255,255,0.22); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.90); z-index: 100; justify-content: center; align-items: center; padding: 10px; backdrop-filter: blur(10px); }
     .modal.open { display: flex; }
-    .modal-box { background: #161618; border: 1px solid var(--border); border-radius: 16px; padding: 14px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; }
-    .modal-full { max-width: 100%; height: 92vh; display: flex; flex-direction: column; justify-content: space-between; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; font-size: 14px; }
-    .slider-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; }
-    .slider-line span { width: 115px; color: #ccc; }
+    .modal-box { background: #161618; border: 1px solid var(--border); border-radius: 16px; padding: 12px; width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto; }
+    .modal-full { max-width: 100%; height: 95vh; display: flex; flex-direction: column; justify-content: space-between; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 6px; font-size: 13px; }
+    .slider-line { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; }
+    .slider-line span { width: 105px; color: #ccc; }
     .fx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     .fx-btn.on { background: #fff; color: #000; border-color: #fff; }
+    .wave-wrap { width: 100%; height: 34px; background: #0a0a0c; border: 1px solid var(--border); border-radius: 7px; margin-bottom: 6px; overflow: hidden; }
+    .wave-wrap canvas { width: 100%; height: 100%; display: block; }
     footer { text-align: center; font-size: 11px; color: var(--sub); padding: 6px 0 14px; letter-spacing: 0.3px; }
   </style>
 </head>
@@ -50,17 +55,19 @@
     <h1>MCVAD1MX <span>music</span></h1>
     <div class="top-btns">
       <button id="langBtn" onclick="toggleLang()">EN</button>
-      <button id="btnCab" onclick="openModal('cabModal')">Кабинет</button>
+      <button id="btnCab" onclick="openCabModal()">Кабинет</button>
       <button id="btnDl" class="btn-white" onclick="openModal('dlModal')">Скачать</button>
     </div>
   </header>
 
-  <!-- ПОЛОСКА 1: БИТ -->
   <div class="strip">
     <div class="strip-head">
       <span class="badge" id="lblBeat">1. БИТ</span>
       <span id="beatName" class="status-txt">Файл не выбран</span>
-      <label class="file-btn">Импорт<input type="file" id="beatFile" accept="audio/*,*/*"></label>
+      <div style="display:flex;gap:4px;">
+        <label class="file-btn">Импорт<input type="file" id="beatFile" accept="audio/*,*/*"></label>
+        <button class="btn-del" onclick="deleteTrack('beat')">Удалить</button>
+      </div>
     </div>
     <div class="row">
       <button id="btnPlay-beat" class="btn-play-big btn-white" onclick="togglePlayStop('beat')">▶ Старт</button>
@@ -74,36 +81,42 @@
       <button onclick="openModal('beatEqModal')">Частоты</button>
     </div>
     <div class="row">
-      <span style="font-size:11px;color:var(--sub);">Звук:</span>
-      <input type="range" id="beatVol" min="0" max="1.5" step="0.05" value="1" oninput="updateVolumes()">
+      <span style="font-size:11px;color:var(--sub);">Звук бита:</span>
+      <input type="range" id="beatVol" min="0" max="2.0" step="0.05" value="1.0" oninput="updateVolumes()">
+      <span id="beatVolTxt" style="font-size:10px;width:32px;text-align:right;">100%</span>
     </div>
   </div>
 
-  <!-- ПОЛОСКА 2: ВОКАЛ -->
   <div class="strip">
     <div class="strip-head">
       <span class="badge" id="lblVocal">2. ВОКАЛ</span>
       <span id="vocalName" class="status-txt">Нет записи</span>
-      <label class="file-btn">Импорт<input type="file" id="vocalFile" accept="audio/*,*/*"></label>
+      <div style="display:flex;gap:4px;">
+        <label class="file-btn">Импорт<input type="file" id="vocalFile" accept="audio/*,*/*"></label>
+        <button class="btn-del" onclick="deleteTrack('vocal')">Удалить</button>
+      </div>
     </div>
     <div class="row">
       <button id="micRecBtn" onclick="toggleMicRec()">🎙 Запись</button>
       <button id="btnPlay-vocal" class="btn-play-big btn-white" onclick="togglePlayStop('vocal')">▶ Старт</button>
       <select id="vocalFilter" onchange="updateVocalFilter()" style="flex:1;">
-        <option value="studio">Студия</option>
-        <option value="rap">Рэп Панч</option>
-        <option value="rnb">R&B Шёлк</option>
-        <option value="rock">Рок Драйв</option>
-        <option value="double">Дабл-трек</option>
+        <option value="studio">Голос: Студия</option>
+        <option value="deep">Голос: Грубый (Бас)</option>
+        <option value="soft">Голос: Нежный</option>
+        <option value="robot">Голос: Робот</option>
+        <option value="child">Голос: Детский</option>
+        <option value="rap">Эффект: Рэп Панч</option>
+        <option value="rnb">Эффект: R&B Шёлк</option>
+        <option value="rock">Эффект: Рок Драйв</option>
       </select>
     </div>
     <div class="row">
-      <span style="font-size:11px;color:var(--sub);">Звук:</span>
-      <input type="range" id="vocalVol" min="0" max="1.8" step="0.05" value="1.15" oninput="updateVolumes()">
+      <span style="font-size:11px;color:var(--sub);">Звук голоса:</span>
+      <input type="range" id="vocalVol" min="0" max="3.5" step="0.05" value="1.8" oninput="updateVolumes()">
+      <span id="vocalVolTxt" style="font-size:10px;width:32px;text-align:right;">180%</span>
     </div>
   </div>
 
-  <!-- ПОЛОСКА 3: ОБЩИЙ ПУЛЬТ -->
   <div class="strip">
     <div class="strip-head">
       <span class="badge">3. ОБЩИЙ ЗВУК И ПУЛЬТ</span>
@@ -120,13 +133,13 @@
     </div>
   </div>
 
-  <!-- ПОЛОСКА 4: ДОРОЖКИ И ОБРЕЗКА -->
   <div class="strip">
     <div class="strip-head">
       <span class="badge">4. ДОРОЖКИ (3)</span>
-      <div style="display:flex;gap:5px;">
-        <label class="file-btn" style="padding:4px 8px;font-size:11px;">+ Бэки<input type="file" id="backFile" accept="audio/*,*/*"></label>
-        <button onclick="openEditorModal()" class="btn-white" style="padding:4px 8px;font-size:11px;">✂ Редактор</button>
+      <div style="display:flex;gap:4px;">
+        <label class="file-btn" style="padding:4px 7px;font-size:10px;">+ Бэки<input type="file" id="backFile" accept="audio/*,*/*"></label>
+        <button class="btn-del" onclick="deleteTrack('back')" style="padding:4px 7px;font-size:10px;">Удалить</button>
+        <button onclick="openEditorModal()" class="btn-white" style="padding:4px 8px;font-size:10px;">✂ Редактор</button>
       </div>
     </div>
     <div style="font-size:11px;color:var(--sub);display:flex;justify-content:space-between;">
@@ -136,7 +149,6 @@
     </div>
   </div>
 
-  <!-- ОБЛОЖКА РЕЛИЗА 3000x3000 -->
   <div class="strip">
     <div class="strip-head">
       <span class="badge">ОБЛОЖКА (3000×3000 PX)</span>
@@ -150,7 +162,7 @@
       <div class="cover-controls">
         <div class="row">
           <label class="file-btn" style="flex:1;">+ Добавить<input type="file" id="coverFile" accept="image/*,*/*"></label>
-          <button onclick="deleteCover()">Удалить</button>
+          <button class="btn-del" onclick="deleteCover()">Удалить</button>
         </div>
         <div class="row">
           <span style="font-size:10px;color:var(--sub);">Светлее/Темнее:</span>
@@ -160,6 +172,13 @@
       </div>
     </div>
   </div>
+
+  <!-- ДВЕ ОТДЕЛЬНЫЕ КНОПКИ ОТПРАВКИ (КАРТИНКА + ЗВУК В TIKTOK И INSTAGRAM) -->
+  <div class="social-row">
+    <button id="btnTikTok" class="btn-social" onclick="shareVideoToSocial('TikTok')">🎵 В TikTok (Фото+Звук)</button>
+    <button id="btnInsta" class="btn-social" onclick="shareVideoToSocial('Instagram')">📸 В Instagram (Фото+Звук)</button>
+  </div>
+  <div id="socialStatus" style="text-align:center;font-size:10px;color:var(--sub);"></div>
 
   <footer>Для связи @MCvad1mX</footer>
 </div>
@@ -192,7 +211,7 @@
         <option value="plate">5. Студийный Plate</option>
       </select>
     </div>
-    <div class="slider-line"><span>Уровень Ревера:</span><input type="range" id="reverbAmount" min="0" max="0.8" step="0.02" value="0.15" oninput="applyMasterFx()"></div>
+    <div class="slider-line"><span>Уровень Ревера:</span><input type="range" id="reverbAmount" min="0" max="0.8" step="0.02" value="0.10" oninput="applyMasterFx()"></div>
     <div class="slider-line"><span>Общий Бас:</span><input type="range" id="mEqLow" min="-12" max="12" value="2" oninput="updateEq()"></div>
     <div class="slider-line"><span>Общие Высокие:</span><input type="range" id="mEqHigh" min="-12" max="12" value="2" oninput="updateEq()"></div>
     <div class="fx-grid">
@@ -207,27 +226,65 @@
 
 <div id="editorModal" class="modal">
   <div class="modal-box modal-full">
-    <div>
-      <div class="modal-head"><b>Редактор дорожек (3)</b><button onclick="closeModal('editorModal')">✕</button></div>
-      <div style="background:#111;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:8px;">
-        <div class="strip-head"><b>1. БИТ</b><span id="ed-info-beat" style="font-size:10px;color:#888;">Нет файла</span><label class="file-btn" style="padding:3px 7px;font-size:10px;">Заменить<input type="file" onchange="handleAudioFile(this,'beat','beatName')"></label></div>
-        <div class="slider-line"><span>Начало (с):</span><input type="range" id="trimStart-beat" min="0" max="10" step="0.1" value="0" oninput="updateTrimUI('beat')"><b id="valStart-beat">0.0</b></div>
-        <div class="slider-line"><span>Конец (с):</span><input type="range" id="trimEnd-beat" min="1" max="300" step="0.5" value="300" oninput="updateTrimUI('beat')"><b id="valEnd-beat">Макс</b></div>
+    <div style="overflow-y:auto;padding-right:2px;">
+      <div class="modal-head">
+        <b>✂ Студийный Редактор Дорожек</b>
+        <div style="display:flex;gap:5px;">
+          <button class="btn-white" onclick="closeModal('editorModal');openModal('dlModal');" style="padding:4px 8px;font-size:11px;">⬇ Скачать</button>
+          <button onclick="closeModal('editorModal')" style="padding:4px 8px;">✕</button>
+        </div>
       </div>
+
       <div style="background:#111;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:8px;">
-        <div class="strip-head"><b>2. ВОКАЛ</b><span id="ed-info-vocal" style="font-size:10px;color:#888;">Нет записи</span><label class="file-btn" style="padding:3px 7px;font-size:10px;">Заменить<input type="file" onchange="handleAudioFile(this,'vocal','vocalName')"></label></div>
-        <div class="slider-line"><span>Начало (с):</span><input type="range" id="trimStart-vocal" min="0" max="10" step="0.1" value="0" oninput="updateTrimUI('vocal')"><b id="valStart-vocal">0.0</b></div>
-        <div class="slider-line"><span>Конец (с):</span><input type="range" id="trimEnd-vocal" min="1" max="300" step="0.5" value="300" oninput="updateTrimUI('vocal')"><b id="valEnd-vocal">Макс</b></div>
-        <div class="slider-line"><span>Сдвиг (с):</span><input type="range" id="offset-vocal" min="0" max="30" step="0.1" value="0" oninput="updateTrimUI('vocal')"><b id="valOff-vocal">0.0</b></div>
+        <div class="strip-head">
+          <b>1. БИТ</b>
+          <span id="ed-info-beat" style="font-size:10px;color:#888;">Нет файла</span>
+          <div style="display:flex;gap:4px;">
+            <label class="file-btn" style="padding:3px 7px;font-size:10px;">Добавить<input type="file" onchange="handleAudioFile(this,'beat','beatName')"></label>
+            <button class="btn-del" onclick="deleteTrack('beat')" style="padding:3px 7px;font-size:10px;">Удалить</button>
+          </div>
+        </div>
+        <div class="wave-wrap"><canvas id="wave-beat" width="400" height="40"></canvas></div>
+        <div class="slider-line"><span>Сдвиг старт (с):</span><input type="range" id="offset-beat" min="0" max="60" step="0.05" value="0" oninput="updateTrimUI('beat')"><b id="valOff-beat">0.00</b></div>
+        <div class="slider-line"><span>Обрезать лево (с):</span><input type="range" id="trimStart-beat" min="0" max="30" step="0.05" value="0" oninput="updateTrimUI('beat')"><b id="valStart-beat">0.00</b></div>
+        <div class="slider-line"><span>Обрезать право (с):</span><input type="range" id="trimEnd-beat" min="0.5" max="300" step="0.1" value="300" oninput="updateTrimUI('beat')"><b id="valEnd-beat">Макс</b></div>
       </div>
+
       <div style="background:#111;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:8px;">
-        <div class="strip-head"><b>3. БЭКИ</b><span id="ed-info-back" style="font-size:10px;color:#888;">Нет файла</span><label class="file-btn" style="padding:3px 7px;font-size:10px;">Добавить<input type="file" onchange="handleAudioFile(this,'back',null)"></label></div>
-        <div class="slider-line"><span>Начало (с):</span><input type="range" id="trimStart-back" min="0" max="10" step="0.1" value="0" oninput="updateTrimUI('back')"><b id="valStart-back">0.0</b></div>
-        <div class="slider-line"><span>Конец (с):</span><input type="range" id="trimEnd-back" min="1" max="300" step="0.5" value="300" oninput="updateTrimUI('back')"><b id="valEnd-back">Макс</b></div>
-        <div class="slider-line"><span>Сдвиг (с):</span><input type="range" id="offset-back" min="0" max="30" step="0.1" value="0" oninput="updateTrimUI('back')"><b id="valOff-back">0.0</b></div>
+        <div class="strip-head">
+          <b>2. ВОКАЛ</b>
+          <span id="ed-info-vocal" style="font-size:10px;color:#888;">Нет записи</span>
+          <div style="display:flex;gap:4px;">
+            <label class="file-btn" style="padding:3px 7px;font-size:10px;">Добавить<input type="file" onchange="handleAudioFile(this,'vocal','vocalName')"></label>
+            <button class="btn-del" onclick="deleteTrack('vocal')" style="padding:3px 7px;font-size:10px;">Удалить</button>
+          </div>
+        </div>
+        <div class="wave-wrap"><canvas id="wave-vocal" width="400" height="40"></canvas></div>
+        <div class="slider-line"><span>Подгонка (с):</span><input type="range" id="offset-vocal" min="0" max="60" step="0.05" value="0" oninput="updateTrimUI('vocal')"><b id="valOff-vocal">0.00</b></div>
+        <div class="slider-line"><span>Обрезать лево (с):</span><input type="range" id="trimStart-vocal" min="0" max="30" step="0.05" value="0" oninput="updateTrimUI('vocal')"><b id="valStart-vocal">0.00</b></div>
+        <div class="slider-line"><span>Обрезать право (с):</span><input type="range" id="trimEnd-vocal" min="0.5" max="300" step="0.1" value="300" oninput="updateTrimUI('vocal')"><b id="valEnd-vocal">Макс</b></div>
+      </div>
+
+      <div style="background:#111;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:8px;">
+        <div class="strip-head">
+          <b>3. БЭК-ВОКАЛ</b>
+          <span id="ed-info-back" style="font-size:10px;color:#888;">Нет файла</span>
+          <div style="display:flex;gap:4px;">
+            <label class="file-btn" style="padding:3px 7px;font-size:10px;">Добавить<input type="file" onchange="handleAudioFile(this,'back',null)"></label>
+            <button class="btn-del" onclick="deleteTrack('back')" style="padding:3px 7px;font-size:10px;">Удалить</button>
+          </div>
+        </div>
+        <div class="wave-wrap"><canvas id="wave-back" width="400" height="40"></canvas></div>
+        <div class="slider-line"><span>Подгонка (с):</span><input type="range" id="offset-back" min="0" max="60" step="0.05" value="0" oninput="updateTrimUI('back')"><b id="valOff-back">0.00</b></div>
+        <div class="slider-line"><span>Обрезать лево (с):</span><input type="range" id="trimStart-back" min="0" max="30" step="0.05" value="0" oninput="updateTrimUI('back')"><b id="valStart-back">0.00</b></div>
+        <div class="slider-line"><span>Обрезать право (с):</span><input type="range" id="trimEnd-back" min="0.5" max="300" step="0.1" value="300" oninput="updateTrimUI('back')"><b id="valEnd-back">Макс</b></div>
       </div>
     </div>
-    <button class="btn-white" onclick="toggleAllPlayStop()" style="width:100%;padding:12px;">▶ Старт / ■ Стоп (Проверка)</button>
+
+    <div class="row" style="padding-top:6px;">
+      <button onclick="resetAllTrims()" style="flex:1;">↺ Сброс резки</button>
+      <button class="btn-white" onclick="toggleAllPlayStop()" style="flex:2;padding:11px;">▶ Старт / ■ Стоп (Синхрон)</button>
+    </div>
   </div>
 </div>
 <div id="beatEqModal" class="modal">
@@ -260,17 +317,26 @@
 
 <div id="cabModal" class="modal">
   <div class="modal-box">
-    <div class="modal-head"><b>Кабинет MCVAD1MX</b><button onclick="closeModal('cabModal')">✕</button></div>
+    <div class="modal-head"><b>Личный Кабинет MCVAD1MX</b><button onclick="closeModal('cabModal')">✕</button></div>
     <div class="row">
-      <input type="text" id="userName" placeholder="Имя артиста" style="flex:1;">
+      <input type="text" id="userName" placeholder="Имя артиста / Ник" style="flex:1;">
       <button onclick="saveUserData()">Сохранить</button>
     </div>
-    <textarea id="userBio" rows="2" placeholder="Заметки..." style="width:100%;margin-bottom:8px;"></textarea>
+    <textarea id="userBio" rows="2" placeholder="Заметки артиста..." style="width:100%;margin-bottom:10px;"></textarea>
+
+    <div style="font-size:11px;color:#aaa;margin-bottom:4px;">📁 Папки проектов:</div>
+    <div class="row">
+      <input type="text" id="newFolderName" placeholder="Название новой папки..." style="flex:1;">
+      <button class="btn-white" onclick="createFolder()">+ Добавить</button>
+    </div>
+    <div id="foldersList" style="margin-bottom:10px;"></div>
+
+    <div style="font-size:11px;color:#aaa;margin-bottom:4px;">🎵 Проекты в папке <b id="activeFolderLabel" style="color:#fff;">Основная</b>:</div>
     <div class="row">
       <input type="text" id="projTitle" placeholder="Название трека..." style="flex:1;">
-      <button onclick="saveCurrentProject()" class="btn-white">+ Сохранить проект</button>
+      <button class="btn-white" onclick="saveCurrentProject()">+ Добавить</button>
     </div>
-    <div id="savedProjectsList" style="max-height:140px;overflow-y:auto;margin-top:6px;"></div>
+    <div id="savedProjectsList" style="max-height:150px;overflow-y:auto;margin-top:6px;"></div>
   </div>
 </div>
 <script>
@@ -287,9 +353,16 @@
   const bHigh = ctx.createBiquadFilter(); bHigh.type = 'highshelf'; bHigh.frequency.value = 4000;
   const beatSpace = ctx.createBiquadFilter(); beatSpace.type = 'allpass';
 
+  const vPreGain = ctx.createGain(); vPreGain.gain.value = 1.9;
   const vLow = ctx.createBiquadFilter(); vLow.type = 'highpass'; vLow.frequency.value = 85;
+  const vFormant = ctx.createBiquadFilter(); vFormant.type = 'peaking'; vFormant.frequency.value = 1000; vFormant.gain.value = 0;
   const vHigh = ctx.createBiquadFilter(); vHigh.type = 'highshelf'; vHigh.frequency.value = 5000;
-  const vComp = ctx.createDynamicsCompressor(); vComp.threshold.value = -18; vComp.ratio.value = 4;
+  const vComp = ctx.createDynamicsCompressor(); vComp.threshold.value = -20; vComp.ratio.value = 5;
+
+  const robotOsc = ctx.createOscillator(); robotOsc.type = 'sawtooth'; robotOsc.frequency.value = 55;
+  const robotDepth = ctx.createGain(); robotDepth.gain.value = 0;
+  robotOsc.connect(robotDepth); robotDepth.connect(vPreGain.gain);
+  robotOsc.start();
 
   const mLow = ctx.createBiquadFilter(); mLow.type = 'lowshelf'; mLow.frequency.value = 180;
   const mHigh = ctx.createBiquadFilter(); mHigh.type = 'highshelf'; mHigh.frequency.value = 5000;
@@ -298,16 +371,16 @@
   const limiter = ctx.createDynamicsCompressor(); limiter.threshold.value = -0.5; limiter.ratio.value = 20;
 
   const convolver = ctx.createConvolver();
-  const revGain = ctx.createGain(); revGain.gain.value = 0.15;
+  const revGain = ctx.createGain(); revGain.gain.value = 0.10;
 
   function buildReverbImpulse() {
     const type = document.getElementById('reverbType').value;
-    let sec = 1.2, dec = 2.5;
-    if (type === 'room')  { sec = 0.6; dec = 3.0; }
-    if (type === 'booth') { sec = 0.3; dec = 4.5; }
-    if (type === 'hall')  { sec = 2.2; dec = 2.0; }
-    if (type === 'arena') { sec = 3.5; dec = 1.5; }
-    if (type === 'plate') { sec = 1.4; dec = 2.5; }
+    let sec = 1.0, dec = 2.8;
+    if (type === 'room')  { sec = 0.5; dec = 3.2; }
+    if (type === 'booth') { sec = 0.25; dec = 4.5; }
+    if (type === 'hall')  { sec = 2.0; dec = 2.0; }
+    if (type === 'arena') { sec = 3.2; dec = 1.5; }
+    if (type === 'plate') { sec = 1.3; dec = 2.5; }
     const len = Math.floor(ctx.sampleRate * sec), imp = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) {
       const d = imp.getChannelData(c);
@@ -318,19 +391,22 @@
   buildReverbImpulse();
 
   tracks.beat.gain.connect(bLow); bLow.connect(bMid); bMid.connect(bHigh); bHigh.connect(beatSpace); beatSpace.connect(tracks.beat.pan); tracks.beat.pan.connect(mLow);
-  tracks.vocal.gain.connect(vLow); vLow.connect(vHigh); vHigh.connect(vComp); vComp.connect(tracks.vocal.pan); tracks.vocal.pan.connect(mLow);
+  tracks.vocal.gain.connect(vPreGain); vPreGain.connect(vLow); vLow.connect(vFormant); vFormant.connect(vHigh); vHigh.connect(vComp); vComp.connect(tracks.vocal.pan); tracks.vocal.pan.connect(mLow);
   tracks.back.gain.connect(tracks.back.pan); tracks.back.pan.connect(mLow);
+
   mLow.connect(mHigh); mHigh.connect(mAir); mAir.connect(masterGain);
   masterGain.connect(convolver); convolver.connect(revGain); revGain.connect(limiter);
   masterGain.connect(limiter);
   limiter.connect(ctx.destination);
+
+  tracks.beat.gain.value = 1.0;
+  tracks.vocal.gain.value = 1.8;
 
   const masterOpts = { norm: true, lim: true, air: false, punch: false };
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
   function openEditorModal() { ['beat', 'vocal', 'back'].forEach(k => updateTrimUI(k)); openModal('editorModal'); }
 
-  // ЧТЕНИЕ ЛЮБЫХ АУДИОФОРМАТОВ (MP3, WAV, M4A, AAC, OGG, FLAC)
   function readFileAsArrayBuffer(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -351,16 +427,61 @@
       tracks[key].buf = audioBuf;
       tracks[key].trimStart = 0;
       tracks[key].trimEnd = audioBuf.duration;
+      tracks[key].offset = 0;
       if (labelId && document.getElementById(labelId)) document.getElementById(labelId).innerText = f.name;
       refreshTimeline();
     } catch (err) {
       if (labelId && document.getElementById(labelId)) document.getElementById(labelId).innerText = 'Ошибка формата';
-      alert('Не удалось декодировать файл (' + f.name + '). Выберите MP3, WAV или M4A.');
+      alert('Не удалось открыть файл (' + f.name + ').');
     }
+    inputEl.value = '';
   }
   document.getElementById('beatFile').onchange = e => handleAudioFile(e.target, 'beat', 'beatName');
   document.getElementById('vocalFile').onchange = e => handleAudioFile(e.target, 'vocal', 'vocalName');
   document.getElementById('backFile').onchange = e => handleAudioFile(e.target, 'back', null);
+
+  function deleteTrack(key) {
+    if (tracks[key].playing) togglePlayStop(key);
+    tracks[key].buf = null;
+    tracks[key].trimStart = 0;
+    tracks[key].trimEnd = 300;
+    tracks[key].offset = 0;
+    if (key === 'beat') document.getElementById('beatName').innerText = 'Файл не выбран';
+    if (key === 'vocal') document.getElementById('vocalName').innerText = 'Нет записи';
+    document.getElementById('dur-' + key).innerText = '0.0с';
+    document.getElementById('ed-info-' + key).innerText = 'Нет файла';
+    drawWave(key);
+  }
+
+  function drawWave(k) {
+    const c = document.getElementById('wave-' + k);
+    if (!c) return;
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, c.width, c.height);
+    const b = tracks[k].buf;
+    if (!b) return;
+    const data = b.getChannelData(0);
+    const totalScale = 60;
+    const startX = Math.min(c.width - 10, (tracks[k].offset / totalScale) * c.width);
+    const activeDur = Math.max(0.1, tracks[k].trimEnd - tracks[k].trimStart);
+    const drawW = Math.max(6, (activeDur / totalScale) * c.width);
+    g.fillStyle = 'rgba(255,255,255,0.14)';
+    g.fillRect(startX, 2, drawW, c.height - 4);
+    g.strokeStyle = '#ffffff';
+    g.lineWidth = 1;
+    g.beginPath();
+    const startIdx = Math.floor((tracks[k].trimStart / b.duration) * data.length);
+    const endIdx = Math.floor((tracks[k].trimEnd / b.duration) * data.length);
+    const step = Math.max(1, Math.floor((endIdx - startIdx) / drawW));
+    for (let x = 0; x < drawW; x++) {
+      const idx = startIdx + x * step;
+      const val = Math.abs(data[idx] || 0);
+      const h = Math.max(2, val * (c.height - 6));
+      g.moveTo(startX + x, (c.height - h) / 2);
+      g.lineTo(startX + x, (c.height + h) / 2);
+    }
+    g.stroke();
+  }
 
   function refreshTimeline() {
     ['beat', 'vocal', 'back'].forEach(k => {
@@ -368,22 +489,29 @@
       if (b) {
         const active = Math.max(0.1, tracks[k].trimEnd - tracks[k].trimStart);
         document.getElementById('dur-' + k).innerText = active.toFixed(1) + 'с';
-        document.getElementById('ed-info-' + k).innerText = 'Всего: ' + b.duration.toFixed(1) + 'с';
-        const sIn = document.getElementById('trimStart-' + k), eIn = document.getElementById('trimEnd-' + k);
-        sIn.max = Math.max(0, b.duration - 0.5); eIn.max = b.duration; eIn.value = tracks[k].trimEnd;
+        document.getElementById('ed-info-' + k).innerText = 'Всего: ' + b.duration.toFixed(1) + 'с | Сдвиг: ' + tracks[k].offset.toFixed(2) + 'с';
+        const sIn = document.getElementById('trimStart-' + k), eIn = document.getElementById('trimEnd-' + k), oIn = document.getElementById('offset-' + k);
+        sIn.max = Math.max(0, b.duration - 0.2); eIn.max = b.duration; eIn.value = tracks[k].trimEnd; oIn.value = tracks[k].offset;
+        drawWave(k);
       }
     });
   }
 
   function updateTrimUI(k) {
     if (!tracks[k].buf) return;
+    tracks[k].offset = parseFloat(document.getElementById('offset-' + k).value) || 0;
     tracks[k].trimStart = parseFloat(document.getElementById('trimStart-' + k).value) || 0;
     tracks[k].trimEnd = parseFloat(document.getElementById('trimEnd-' + k).value) || tracks[k].buf.duration;
-    if (document.getElementById('offset-' + k)) tracks[k].offset = parseFloat(document.getElementById('offset-' + k).value) || 0;
-    document.getElementById('valStart-' + k).innerText = tracks[k].trimStart.toFixed(1);
-    document.getElementById('valEnd-' + k).innerText = tracks[k].trimEnd.toFixed(1);
-    if (document.getElementById('valOff-' + k)) document.getElementById('valOff-' + k).innerText = tracks[k].offset.toFixed(1);
+    document.getElementById('valOff-' + k).innerText = tracks[k].offset.toFixed(2);
+    document.getElementById('valStart-' + k).innerText = tracks[k].trimStart.toFixed(2);
+    document.getElementById('valEnd-' + k).innerText = tracks[k].trimEnd.toFixed(2);
     refreshTimeline();
+  }
+
+  function resetAllTrims() {
+    ['beat', 'vocal', 'back'].forEach(k => {
+      if (tracks[k].buf) { tracks[k].offset = 0; tracks[k].trimStart = 0; tracks[k].trimEnd = tracks[k].buf.duration; updateTrimUI(k); }
+    });
   }
   function syncPlayButtons() {
     const names = { beat: 'Play Bit', vocal: 'Play Vokal', back: 'Play Bac' };
@@ -399,6 +527,14 @@
     if (allBtn) allBtn.innerText = anyPlaying ? '■ Стоп Всё' : '▶ Старт Всё';
   }
 
+  function getVocalPitchRate() {
+    const f = document.getElementById('vocalFilter').value;
+    if (f === 'deep')  return 0.86;
+    if (f === 'soft')  return 1.12;
+    if (f === 'child') return 1.28;
+    return 1.0;
+  }
+
   function togglePlayStop(key) {
     if (ctx.state === 'suspended') ctx.resume();
     if (tracks[key].playing) {
@@ -408,8 +544,11 @@
       return;
     }
     if (!tracks[key].buf) return alert('Сначала загрузите или запишите звук для этой полоски!');
+    updateVolumes();
+    if (key === 'vocal') updateVocalFilter();
     const s = ctx.createBufferSource();
     s.buffer = tracks[key].buf;
+    if (key === 'vocal') s.playbackRate.value = getVocalPitchRate();
     const dur = Math.max(0.1, tracks[key].trimEnd - tracks[key].trimStart);
     s.connect(tracks[key].gain);
     s.onended = () => { tracks[key].playing = false; syncPlayButtons(); };
@@ -428,9 +567,14 @@
   }
 
   function updateVolumes() {
-    tracks.beat.gain.value = parseFloat(document.getElementById('beatVol').value);
-    tracks.vocal.gain.value = parseFloat(document.getElementById('vocalVol').value);
+    const bVal = parseFloat(document.getElementById('beatVol').value);
+    const vVal = parseFloat(document.getElementById('vocalVol').value);
+    tracks.beat.gain.gain.setTargetAtTime(bVal, ctx.currentTime, 0.01);
+    tracks.vocal.gain.gain.setTargetAtTime(vVal, ctx.currentTime, 0.01);
+    document.getElementById('beatVolTxt').innerText = Math.round(bVal * 100) + '%';
+    document.getElementById('vocalVolTxt').innerText = Math.round(vVal * 100) + '%';
   }
+
   function updateEq() {
     bLow.gain.value = parseFloat(document.getElementById('bEqLow').value);
     bMid.gain.value = parseFloat(document.getElementById('bEqMid').value);
@@ -438,6 +582,7 @@
     mLow.gain.value = parseFloat(document.getElementById('mEqLow').value);
     mHigh.gain.value = parseFloat(document.getElementById('mEqHigh').value);
   }
+
   function updateBeatStereo() {
     const m = document.getElementById('beatStereo').value;
     tracks.beat.pan.pan.value = m === 'wide' ? -0.25 : (m === '3d' ? 0.35 : 0);
@@ -445,13 +590,28 @@
     if (m === 'far') beatSpace.frequency.value = 2600;
     if (m === 'close') beatSpace.gain.value = 4;
   }
+
   function updateVocalFilter() {
     const f = document.getElementById('vocalFilter').value;
-    vLow.frequency.value = f === 'rap' ? 110 : 80;
-    vHigh.gain.value = (f === 'rnb' || f === 'rap') ? 5 : 2;
-    vComp.ratio.value = (f === 'rap' || f === 'rock') ? 8 : 4;
-    tracks.vocal.pan.pan.value = f === 'double' ? 0.25 : 0;
+    robotDepth.gain.value = 0;
+    vFormant.gain.value = 0;
+    vLow.type = 'highpass'; vLow.frequency.value = 80;
+    vHigh.gain.value = 2;
+    vComp.ratio.value = 5;
+
+    if (f === 'deep')  { vFormant.frequency.value = 180; vFormant.gain.value = 8; vHigh.gain.value = -4; }
+    if (f === 'soft')  { vFormant.frequency.value = 2800; vFormant.gain.value = 5; vHigh.gain.value = 6; }
+    if (f === 'robot') { robotDepth.gain.value = 0.85; vLow.type = 'bandpass'; vLow.frequency.value = 1100; }
+    if (f === 'child') { vLow.frequency.value = 180; vHigh.gain.value = 6; }
+    if (f === 'rap')   { vLow.frequency.value = 110; vHigh.gain.value = 5; vComp.ratio.value = 9; }
+    if (f === 'rnb')   { vHigh.gain.value = 6; revGain.gain.value = 0.22; }
+    if (f === 'rock')  { vFormant.frequency.value = 1600; vFormant.gain.value = 6; vComp.ratio.value = 10; }
+
+    if (tracks.vocal.playing && tracks.vocal.src) {
+      tracks.vocal.src.playbackRate.value = getVocalPitchRate();
+    }
   }
+
   function applyMasterFx() {
     revGain.gain.value = parseFloat(document.getElementById('reverbAmount').value);
     const st = document.getElementById('masterStereoMode').value;
@@ -471,7 +631,6 @@
     updateEq();
   }
 
-  // ЗАПИСЬ ВОКАЛА ПОВЕРХ БИТА В ОДИН КЛИК
   let micRec = null, micChunks = new Array();
   async function toggleMicRec() {
     const btn = document.getElementById('micRecBtn');
@@ -485,7 +644,9 @@
     try {
       if (ctx.state === 'suspended') await ctx.resume();
       updateVocalFilter();
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
       micRec = new MediaRecorder(stream);
       micChunks = new Array();
       micRec.ondataavailable = e => { if (e.data && e.data.size > 0) micChunks.push(e.data); };
@@ -496,6 +657,7 @@
         tracks.vocal.buf = await new Promise((res, rej) => ctx.decodeAudioData(arr, res, rej));
         tracks.vocal.trimStart = 0;
         tracks.vocal.trimEnd = tracks.vocal.buf.duration;
+        tracks.vocal.offset = 0;
         document.getElementById('vocalName').innerText = 'Вокал (' + tracks.vocal.buf.duration.toFixed(1) + 'с)';
         refreshTimeline();
       };
@@ -532,7 +694,7 @@
 
   function autoNormalizeMix() {
     document.getElementById('beatVol').value = 0.85;
-    document.getElementById('vocalVol').value = 1.25;
+    document.getElementById('vocalVol').value = 2.1;
     updateVolumes();
     masterOpts.norm = true; masterOpts.lim = true;
     applyMasterFx();
@@ -563,30 +725,33 @@
     document.getElementById('dlResult').innerHTML = '<a href="' + url + '" download="' + filename + '" style="color:#fff;font-weight:bold;">⬇ Скачать файл: ' + filename + '</a>';
   }
 
-  async function exportAndDownload() {
-    if (!tracks.beat.buf && !tracks.vocal.buf && !tracks.back.buf) return alert('Сначала добавьте бит или запишите вокал!');
-    const fmt = document.getElementById('exportFormat').value;
-    const rate = fmt === 'wav24' ? 48000 : 44100;
+  async function renderMixedBuffer(rate) {
     let maxDur = 3;
     ['beat', 'vocal', 'back'].forEach(k => {
       if (tracks[k].buf) maxDur = Math.max(maxDur, (tracks[k].offset || 0) + (tracks[k].trimEnd - tracks[k].trimStart));
     });
-
     const off = new OfflineAudioContext(2, Math.ceil(rate * maxDur), rate);
     ['beat', 'vocal', 'back'].forEach(k => {
       if (!tracks[k].buf) return;
       const src = off.createBufferSource(); src.buffer = tracks[k].buf;
-      const g = off.createGain(); g.gain.value = tracks[k].gain.value;
+      if (k === 'vocal') src.playbackRate.value = getVocalPitchRate();
+      const g = off.createGain(); g.gain.value = tracks[k].gain.value * (k === 'vocal' ? 1.8 : 1.0);
       src.connect(g); g.connect(off.destination);
       src.start(tracks[k].offset || 0, tracks[k].trimStart, Math.max(0.1, tracks[k].trimEnd - tracks[k].trimStart));
     });
-
     const rendered = await off.startRendering();
     let peak = 0;
     for (let c = 0; c < 2; c++) { const d = rendered.getChannelData(c); for (let i = 0; i < d.length; i++) if (Math.abs(d[i]) > peak) peak = Math.abs(d[i]); }
     const mult = peak > 0 ? (masterOpts.norm ? 0.99 : 0.92) / peak : 1;
     for (let c = 0; c < 2; c++) { const d = rendered.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] *= mult; }
+    return rendered;
+  }
 
+  async function exportAndDownload() {
+    if (!tracks.beat.buf && !tracks.vocal.buf && !tracks.back.buf) return alert('Сначала добавьте бит или запишите вокал!');
+    const fmt = document.getElementById('exportFormat').value;
+    const rate = fmt === 'wav24' ? 48000 : 44100;
+    const rendered = await renderMixedBuffer(rate);
     if (fmt === 'mp3') {
       if (typeof lamejs === 'undefined') return alert('Кодировщик MP3 недоступен, выберите WAV!');
       await saveFileToDevice(makeMp3(rendered, rate), 'MCVAD1MX_320kbps.mp3');
@@ -595,6 +760,56 @@
     }
   }
 
+  // ОТПРАВКА ВИДЕО (ОБЛОЖКА + ЗВУК) В TIKTOK И INSTAGRAM
+  async function shareVideoToSocial(platform) {
+    if (!tracks.beat.buf && !tracks.vocal.buf && !tracks.back.buf) {
+      return alert('Сначала добавьте бит или запишите вокал, чтобы создать ролик для ' + platform + '!');
+    }
+    const st = document.getElementById('socialStatus');
+    st.innerText = '⏳ Создание видео (Картинка + Звук) для ' + platform + '...';
+    try {
+      if (ctx.state === 'suspended') await ctx.resume();
+      const rendered = await renderMixedBuffer(44100);
+      const vCanvas = document.createElement('canvas');
+      vCanvas.width = 1080; vCanvas.height = 1920; // Вертикальный формат 9:16 для TikTok и Reels
+      const vCtx = vCanvas.getContext('2d');
+      vCtx.fillStyle = '#000000';
+      vCtx.fillRect(0, 0, 1080, 1920);
+      if (coverImgObj) {
+        vCtx.drawImage(document.getElementById('coverCanvas'), 40, 420, 1000, 1000);
+      } else {
+        vCtx.fillStyle = '#ffffff';
+        vCtx.font = 'bold 54px sans-serif';
+        vCtx.textAlign = 'center';
+        vCtx.fillText('MCVAD1MX music', 540, 960);
+      }
+
+      const videoStream = vCanvas.captureStream(15);
+      const audioDest = ctx.createMediaStreamDestination();
+      const bufSrc = ctx.createBufferSource();
+      bufSrc.buffer = rendered;
+      bufSrc.connect(audioDest);
+
+      const combinedStream = new MediaStream();
+      videoStream.getVideoTracks().forEach(t => combinedStream.addTrack(t));
+      audioDest.stream.getAudioTracks().forEach(t => combinedStream.addTrack(t));
+
+      const rec = new MediaRecorder(combinedStream);
+      const chunks = new Array();
+      rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      rec.onstop = async () => {
+        st.innerText = '✅ Видео готово! Выберите ' + platform + ' в меню отправки.';
+        const vidBlob = new Blob(chunks, { type: 'video/mp4' });
+        await saveFileToDevice(vidBlob, 'MCVAD1MX_' + platform + '.mp4');
+      };
+
+      rec.start();
+      bufSrc.start(0);
+      bufSrc.onended = () => { if (rec.state === 'recording') rec.stop(); };
+    } catch (err) {
+      st.innerText = 'Ошибка создания видео: ' + err.message;
+    }
+  }
   function makeWav(abuf, rate) {
     const len = abuf.length * 4 + 44, b = new ArrayBuffer(len), v = new DataView(b), L = abuf.getChannelData(0), R = abuf.getChannelData(1);
     let p = 0; const u16 = d => { v.setUint16(p, d, true); p += 2; }, u32 = d => { v.setUint32(p, d, true); p += 4; };
@@ -614,7 +829,6 @@
     const f = enc.flush(); if (f.length > 0) out.push(f); return new Blob(out, { type: 'audio/mp3' });
   }
 
-  // ОБЛОЖКА 3000x3000 PX
   let coverImgObj = null, coverContrast = 100;
   document.getElementById('coverFile').onchange = async e => {
     const f = e.target.files && e.target.files.item(0); if (!f) return;
@@ -625,6 +839,7 @@
       img.src = reader.result;
     };
     reader.readAsDataURL(f);
+    e.target.value = '';
   };
   function renderCoverCanvas() {
     const canvas = document.getElementById('coverCanvas');
@@ -644,24 +859,84 @@
     document.getElementById('coverCanvas').toBlob(blob => saveFileToDevice(blob, 'MCVAD1MX_Cover_3000x3000.jpg'), 'image/jpeg', 0.95);
   }
 
-  // КАБИНЕТ И ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА RU/EN
+  let currentFolder = 'Основная';
+  function getCabDB() {
+    const db = JSON.parse(localStorage.getItem('mcvad1mx_cab_v2') || '{"folders":{"Основная":{}}}');
+    if (!db.folders['Основная']) db.folders['Основная'] = {};
+    return db;
+  }
+  function saveCabDB(db) { localStorage.setItem('mcvad1mx_cab_v2', JSON.stringify(db)); }
+  function openCabModal() { renderCabinet(); openModal('cabModal'); }
   function saveUserData() { localStorage.setItem('mcvad1mx_user', JSON.stringify({ name: document.getElementById('userName').value, bio: document.getElementById('userBio').value })); alert('Сохранено!'); }
   function loadUserData() { const u = JSON.parse(localStorage.getItem('mcvad1mx_user') || '{}'); if (u.name) document.getElementById('userName').value = u.name; if (u.bio) document.getElementById('userBio').value = u.bio; }
+
+  function createFolder() {
+    const name = document.getElementById('newFolderName').value.trim();
+    if (!name) return alert('Введите название папки!');
+    const db = getCabDB();
+    if (!db.folders[name]) db.folders[name] = {};
+    currentFolder = name;
+    document.getElementById('newFolderName').value = '';
+    saveCabDB(db); renderCabinet();
+  }
+  function selectFolder(name) { currentFolder = name; renderCabinet(); }
+  function deleteFolder(name) {
+    if (name === 'Основная') return alert('Папку «Основная» удалить нельзя.');
+    const db = getCabDB();
+    delete db.folders[name];
+    if (currentFolder === name) currentFolder = 'Основная';
+    saveCabDB(db); renderCabinet();
+  }
+
   function saveCurrentProject() {
-    const title = document.getElementById('projTitle').value.trim() || 'Проект ' + new Date().toLocaleTimeString();
-    const list = JSON.parse(localStorage.getItem('mcvad1mx_folder') || '{}');
-    list[title] = { beatVol: document.getElementById('beatVol').value, vocalVol: document.getElementById('vocalVol').value, date: new Date().toLocaleDateString() };
-    localStorage.setItem('mcvad1mx_folder', JSON.stringify(list)); renderFolder();
+    const title = document.getElementById('projTitle').value.trim() || 'Трек ' + new Date().toLocaleTimeString();
+    const db = getCabDB();
+    db.folders[currentFolder][title] = {
+      beatVol: document.getElementById('beatVol').value,
+      vocalVol: document.getElementById('vocalVol').value,
+      vocalFilter: document.getElementById('vocalFilter').value,
+      date: new Date().toLocaleDateString()
+    };
+    document.getElementById('projTitle').value = '';
+    saveCabDB(db); renderCabinet();
   }
   function openSavedProject(title) {
-    const p = JSON.parse(localStorage.getItem('mcvad1mx_folder') || '{}')[title]; if (!p) return;
-    document.getElementById('beatVol').value = p.beatVol; document.getElementById('vocalVol').value = p.vocalVol;
-    updateVolumes(); closeModal('cabModal');
+    const db = getCabDB();
+    const p = db.folders[currentFolder][title]; if (!p) return;
+    document.getElementById('beatVol').value = p.beatVol;
+    document.getElementById('vocalVol').value = p.vocalVol;
+    if (p.vocalFilter) document.getElementById('vocalFilter').value = p.vocalFilter;
+    updateVolumes(); updateVocalFilter(); closeModal('cabModal');
   }
-  function renderFolder() {
-    const list = JSON.parse(localStorage.getItem('mcvad1mx_folder') || '{}');
-    document.getElementById('savedProjectsList').innerHTML = Object.keys(list).map(k => '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #333;font-size:11px;"><span>📁 ' + k + ' (' + list[k].date + ')</span><button onclick="openSavedProject(\'' + k + '\')" style="padding:2px 6px;">Открыть</button></div>').join('');
+  function deleteSavedProject(title) {
+    const db = getCabDB();
+    delete db.folders[currentFolder][title];
+    saveCabDB(db); renderCabinet();
   }
+
+  function renderCabinet() {
+    const db = getCabDB();
+    document.getElementById('activeFolderLabel').innerText = currentFolder;
+    document.getElementById('foldersList').innerHTML = Object.keys(db.folders).map(f =>
+      '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #2c2c2e;font-size:11px;">' +
+      '<span>📁 ' + f + '</span>' +
+      '<div style="display:flex;gap:4px;">' +
+      '<button onclick="selectFolder(\'' + f + '\')" style="padding:3px 7px;">Открыть</button>' +
+      (f !== 'Основная' ? '<button class="btn-del" onclick="deleteFolder(\'' + f + '\')" style="padding:3px 7px;">Удалить</button>' : '') +
+      '</div></div>'
+    ).join('');
+
+    const projs = db.folders[currentFolder] || {};
+    document.getElementById('savedProjectsList').innerHTML = Object.keys(projs).map(k =>
+      '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #2c2c2e;font-size:11px;">' +
+      '<span>🎵 ' + k + ' (' + projs[k].date + ')</span>' +
+      '<div style="display:flex;gap:4px;">' +
+      '<button onclick="openSavedProject(\'' + k + '\')" style="padding:3px 7px;">Открыть</button>' +
+      '<button class="btn-del" onclick="deleteSavedProject(\'' + k + '\')" style="padding:3px 7px;">Удалить</button>' +
+      '</div></div>'
+    ).join('');
+  }
+
   let curLang = 'ru';
   function toggleLang() {
     curLang = curLang === 'ru' ? 'en' : 'ru';
@@ -671,9 +946,11 @@
     document.getElementById('btnDl').innerText = en ? 'Export' : 'Скачать';
     document.getElementById('lblBeat').innerText = en ? '1. BEAT' : '1. БИТ';
     document.getElementById('lblVocal').innerText = en ? '2. VOCAL' : '2. ВОКАЛ';
+    document.getElementById('btnTikTok').innerText = en ? '🎵 Share to TikTok' : '🎵 В TikTok (Фото+Звук)';
+    document.getElementById('btnInsta').innerText = en ? '📸 Share to Instagram' : '📸 В Instagram (Фото+Звук)';
     document.querySelector('footer').innerText = en ? 'Contact: @MCvad1mX' : 'Для связи @MCvad1mX';
   }
-  loadUserData(); renderFolder();
+  loadUserData(); updateVolumes();
 </script>
 </body>
 </html>
