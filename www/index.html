@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>MCVAD1MX music</title>
-  <script src="https://cloudflare.com"></script>
+  <script>document.write('<scr'+'ipt src="https://cdnjs.'+'https://cloudflare.com"></scr'+'ipt>');</script>
   <style>
     :root { --orange: #ff7b00; --yellow: #ffd000; --cyan: #00e5ff; --pink: #ff2a55; --bg-overlay: rgba(10, 12, 18, 0.85); --card: rgba(22, 25, 36, 0.92); }
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -393,7 +393,6 @@
     document.body.appendChild(link); link.click(); document.body.removeChild(link);
     document.getElementById('dlResult').innerHTML = `<a href="${url}" download="${filename}" style="color:#00e5ff;font-weight:bold;">Если не скачалось — нажмите сюда (${filename})</a>`;
   }
-
   function makeWav(abuf) {
     const len = abuf.length * 4 + 44, b = new ArrayBuffer(len), v = new DataView(b), L = abuf.getChannelData(0), R = abuf.getChannelData(1);
     let p = 0; const u16 = d => { v.setUint16(p, d, true); p += 2; }, u32 = d => { v.setUint32(p, d, true); p += 4; };
